@@ -1,9 +1,11 @@
 
 import express from 'express';
-import { addDoctore } from '../controllers/adminController';
-import upload from '../middleware/multer';
+import { addDoctore } from '../controllers/adminController.js';
+import upload from '../middleware/multer.js';
 
 const adminRoute=express.Router();
 
 
-adminRoute.post("/add-docto",upload.single('image'),addDoctore)
+adminRoute.post("/add-doctor",upload.single('image'),addDoctore)
+
+export default adminRoute;

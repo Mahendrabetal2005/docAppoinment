@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import dbConnect from './config/db.js';
 import connectCloudianry from './config/cloudinary.js';
+import adminRoute from './routes/adminRoute.js';
 
 
 const app=express();
@@ -18,6 +19,7 @@ app.use(cors());
 
 
 //api endpoint
+app.use('/api/admin',adminRoute)
 
 app.get("/",(req,res)=>{
     res.send("app is working");
