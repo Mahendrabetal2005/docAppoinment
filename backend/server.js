@@ -5,6 +5,8 @@ dotenv.config();
 import dbConnect from './config/db.js';
 import connectCloudianry from './config/cloudinary.js';
 import adminRoute from './routes/adminRoute.js';
+import doctorRoute from './routes/doctorRoute.js';
+import UserRoute from './routes/userRoute.js';
 
 
 const app=express();
@@ -20,6 +22,8 @@ app.use(cors());
 
 //api endpoint
 app.use('/api/admin',adminRoute)
+app.use('/api/doctor',doctorRoute)
+app.use('/api/user',UserRoute)
 
 app.get("/",(req,res)=>{
     res.send("app is working");
